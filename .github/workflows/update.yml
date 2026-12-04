@@ -1,7 +1,7 @@
 name: Update Persib Data
 on:
   schedule:
-    - cron: '0 */2 * * *' # tiap 2 jam, biar hemat limit free (50 req/hari)
+    - cron: '0 */2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -12,16 +12,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: true
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - run: pip install requests
+
       - run: python fetch.py
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+
       - run: |
           git config user.name "persib-bot"
-          git config user.email "bot@persib.local"
-          git add data/
-          git commit -m "auto update $(date -u +%Y-%m-%d_%H:%M)" || echo "no change"
-          git push
+          git config user.email "persib-bot@users.noreply.github.com"
+          git add persib.json
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "auto update $(date -u +%Y-%m-%d_%H:%M)"
+          git push origin HEAD:main
