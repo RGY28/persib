@@ -8,39 +8,60 @@ if not API_KEY:
 
 HEADERS = {"x-apisports-key": API_KEY}
 BASE = "https://v3.football.api-sports.io"
-SEASON = 2026
-LEAGUE_ID = 274
+LEAGUE_ID = 274  # Super League Indonesia
 
 def get(url, params):
     r = requests.get(f"{BASE}{url}", headers=HEADERS, params=params, timeout=30)
     print(f"GET {url} {params} -> {r.status_code}")
-    return r.json()
+    data = r.json()
+    if data.get("errors"):
+        print("API ERRORS:", data["errors"])
+    print(f"  results: {data.get('results')}, response len: {len(data.get('response', []))}")
+    return data
 
+# 1. Cari ID Persib
 teams = get("/teams", {"search": "Persib"})
 persib_id = None
 for t in teams.get("response", []):
     if "Persib" in t["team"]["name"]:
         persib_id = t["team"]["id"]
+        print(f"Ketemu: {t['team']['name']} id={persib_id}")
         break
 if not persib_id:
     print("Persib tidak ketemu")
     sys.exit(1)
 
-standings_raw = get("/standings", {"league": LEAGUE_ID, "season": SEASON})
-fixtures_next = get("/fixtures", {"team": persib_id, "season": SEASON, "next": 5})
-
+# 2. Coba season 2025 dulu (2025/26), kalau kosong coba 2026
 table = []
-try:
-    rows = standings_raw["response"][0]["league"]["standings"][0]
-    for row in rows:
-        table.append({
-            "pos": row["rank"],
-            "team": row["team"]["name"],
-            "played": row["all"]["played"],
-            "points": row["points"]
-        })
-except Exception as e:
-    print("Gagal parse table:", e)
+used_season = None
+for season in [2025, 2026]:
+    print(f"--- Coba standings season {season} ---")
+    standings_raw = get("/standings", {"league": LEAGUE_ID, "season": season})
+    try:
+        rows = standings_raw["response"][0]["league"]["standings"][0]
+        if rows:
+            print(f"DAPET! season {season} ada {len(rows)} tim")
+            used_season = season
+            for row in rows:
+                table.append({
+                    "pos": row["rank"],
+                    "team": row["team"]["name"],
+                    "played": row["all"]["played"],
+                    "points": row["points"]
+                })
+            break
+        else:
+            print(f"Season {season} kosong, coba season berikutnya")
+    except Exception as e:
+        print(f"Gagal parse season {season}: {e}")
+
+if not used_season:
+    print("WARNING: Semua season kosong, cek LEAGUE_ID / API Key / limit")
+    used_season = 2025
+
+# 3. Fixture berikutnya pakai season yang ketemu
+print(f"--- Coba fixtures season {used_season} ---")
+fixtures_next = get("/fixtures", {"team": persib_id, "season": used_season, "next": 5})
 
 next_match = {
     "home": "Persib Bandung",
@@ -51,6 +72,7 @@ next_match = {
 }
 try:
     cands = fixtures_next.get("response", [])
+    print(f"Fixture next dapet {len(cands)} match")
     if cands:
         m = cands[0]
         next_match = {
@@ -60,8 +82,11 @@ try:
             "venue": m["fixture"]["venue"]["name"] if m["fixture"]["venue"] else "GBLA",
             "kickoff": m["fixture"]["date"]
         }
+        print(f"NEXT: {next_match['home']} vs {next_match['away']} @ {next_match['kickoff']}")
+    else:
+        print("Fixture next kosong, pakai contoh dulu")
 except Exception as e:
-    print("Gagal parse next:", e)
+    print(f"Gagal parse next: {e}")
 
 output = {
     "updated": datetime.utcnow().isoformat() + "Z",
@@ -69,8 +94,7 @@ output = {
     "table": table
 }
 
-# INI YANG GW UBAH: langsung ke root, bukan ke data/
 with open("persib.json", "w") as f:
     json.dump(output, f, indent=2)
 
-print(f"OK - table: {len(table)} tim, next: {next_match['home']} vs {next_match['away']}")
+print(f"FINAL OK - season {used_season}, table: {len(table)} tim")
