@@ -26,9 +26,10 @@ try:
             "prop": "wikitext",
             "format": "json"
         },
-        headers={"User-Agent": "persib-bot/1.0"},
+        headers={"User-Agent": "persib-bot/1.0 (https://github.com)"},
         timeout=30
     ).json()
+
     
     text = wiki["parse"]["wikitext"]["*"]
     print(f"Wikipedia wikitext panjang: {len(text)}")
