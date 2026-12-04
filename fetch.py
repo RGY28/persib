@@ -1,4 +1,4 @@
-import requests, json, sys
+import requests, json, sys, re
 from datetime import datetime
 
 BASE = "https://www.thesportsdb.com/api/v1/json/123"
@@ -6,74 +6,89 @@ BASE = "https://www.thesportsdb.com/api/v1/json/123"
 def get(url):
     r = requests.get(url, timeout=30)
     print(f"GET {url} -> {r.status_code}")
-    # Buat lookuptable, print raw-nya biar ketauan kalau bukan JSON
-    if "lookuptable" in url:
-        print(f"  raw awal (200 char): {r.text[:200]}")
     try:
-        data = r.json()
-        print(f"  keys: {list(data.keys())}")
-        return data
+        return r.json()
     except:
-        print(f"  GAGAL PARSE JSON, ini bukan JSON")
+        print(f"  bukan JSON: {r.text[:200]}")
         return {}
 
-print("=== 1. CARI LEAGUE ID ===")
-leagues_data = get(f"{BASE}/search_all_leagues.php?c=Indonesia&s=Soccer")
-leagues = leagues_data.get("countrys", []) or leagues_data.get("countries", []) or []
-for l in leagues:
-    print(f"  - {l.get('strLeague')} | id={l.get('idLeague')}")
-
-# FIX: Cari Super League dulu, SKIP Championship & Cup
-league_id = None
-for l in leagues:
-    name = (l.get("strLeague") or "").lower()
-    if "super league" in name:
-        league_id = l.get("idLeague")
-        print(f"PILIH LEAGUE: {l.get('strLeague')} id={league_id} <- INI YANG BENER")
-        break
-
-if not league_id:
-    # Kalau Super League gak ketemu, pakai ID yang udah ketauan dari log lu: 4790
-    print("Super League gak ketemu di list, pakai ID dari log: 4790")
-    league_id = "4790"
-
-print(f"=== 2. KLASMEN league_id={league_id} ===")
+print("=== 1. KLASMEN DARI WIKIPEDIA (FULL 18 TIM, DINAMIS) ===")
+# Wikipedia 2026-27 Super League, tabelnya update tiap match, bukan statis
+# Kita ambil wikitext-nya, bukan copy-paste manual
 table = []
-for season in ["2026-2027", "2025-2026"]:
-    print(f"-- Coba season {season} --")
-    t = get(f"{BASE}/lookuptable.php?l={league_id}&s={season}")
-    rows = t.get("table", [])
-    print(f"  table rows: {len(rows)}")
-    if rows:
+try:
+    wiki = requests.get(
+        "https://en.wikipedia.org/w/api.php",
+        params={"action": "parse", "page": "2026–27 Super League (Indonesia)", "prop": "wikitext", "format": "json"},
+        headers={"User-Agent": "persib-bot/1.0"}, timeout=30
+    ).json()
+    text = wiki["parse"]["wikitext"]["*"]
+    print(f"Wikipedia wikitext panjang: {len(text)}")
+
+    # Cari template klasemen: cari baris yang ada nama tim + angka Pld + Pts
+    # Format di Wikipedia: |1 | [[Persija Jakarta]] ||11 ||8 ||1 ||2 ||25 ||10 ||+15 ||'''25'''
+    # Kita pakai cara robust: cari semua blok tim
+    # Pola: |pos | [[Nama Tim]] ||played ||W ||D ||L ||GF ||GA ||GD ||'''points'''
+    pattern = re.compile(r"\|\s*\d+\s*\|\s*\[\[([^\]]+)\]\]\s*\|\|(\d+)\s*\|\|\d+\s*\|\|\d+\s*\|\|\d+\s*\|\|\d+\s*\|\|\d+\s*\|\|[^\|]*\|\|'''(\d+)'''", re.M)
+    matches = pattern.findall(text)
+    print(f"Regex Wikipedia dapet {len(matches)} tim")
+    for name, played, pts in matches:
+        # Bersihin nama: "Persija Jakarta" tetap, "Persib Bandung" tetap
+        clean = name.split("|")[-1].strip()
+        print(f"  {clean} P={played} Pts={pts}")
+        table.append({"team": clean, "played": int(played), "points": int(pts)})
+
+    # Kalau regex di atas gagal karena format beda, coba cara kedua: cari HTML table
+    if len(table) < 10:
+        print("Regex 1 gagal, coba parse HTML Wikipedia")
+        html = requests.get("https://en.wikipedia.org/wiki/2026%E2%80%9327_Super_League_(Indonesia)", headers={"User-Agent": "persib-bot/1.0"}, timeout=30).text
+        # Cari <tr> yang ada Persija, Persita, dll
+        rows = re.findall(r"<tr.*?</tr>", html, re.S)
+        print(f"HTML rows total: {len(rows)}")
         for row in rows:
-            print(f"    {row.get('intRank')} {row.get('strTeam')} P={row.get('intPlayed')} Pts={row.get('intPoints')}")
-            table.append({
-                "pos": int(row.get("intRank", 0)),
-                "team": row.get("strTeam", ""),
-                "played": int(row.get("intPlayed", 0) or 0),
-                "points": int(row.get("intPoints", 0) or 0)
-            })
-        print(f"DAPET! season {season} ada {len(table)} tim")
-        break
+            # Ambil teks bersih
+            txt = re.sub(r"<[^>]+>", " ", row)
+            txt = re.sub(r"\s+", " ", txt).strip()
+            # Contoh txt: "1 Persija Jakarta 11 8 1 2 25 10 +15 25"
+            m = re.match(r"(\d+)\s+([A-Za-z ]+?)\s+(\d+)\s+\d+\s+\d+\s+\d+\s+\d+\s+\d+\s+[+-]?\d+\s+(\d+)", txt)
+            if m:
+                pos, name, played, pts = m.groups()
+                print(f"  HTML: {name.strip()} P={played} Pts={pts}")
+                table.append({"team": name.strip(), "played": int(played), "points": int(pts)})
+        # Hapus duplikat, ambil yang pertama per tim
+        seen = {}
+        for t in table:
+            if t["team"] not in seen:
+                seen[t["team"]] = t
+        table = list(seen.values())
+
+    # Urutkan + kasih pos
+    table = sorted(table, key=lambda x: x["points"], reverse=True)
+    for i, row in enumerate(table):
+        row["pos"] = i + 1
+    print(f"TABLE WIKIPEDIA FINAL: {len(table)} tim, top3: {table[:3]}")
+
+except Exception as e:
+    print(f"Gagal Wikipedia: {e}")
+    import traceback; traceback.print_exc()
 
 if len(table) < 10:
-    print(f"ERROR: Table cuma {len(table)} tim, STOP")
+    print(f"ERROR: Wikipedia cuma dapet {len(table)} tim, STOP, gak bikin palsu")
     sys.exit(1)
 
-print("=== 3. CARI PERSIB ===")
+print("=== 2. NEXT MATCH DARI SPORTSDB (CUMA 1 MATCH, GAK KENA LIMIT 5) ===")
 p = get(f"{BASE}/searchteams.php?t=Persib")
 teams = p.get("teams", []) or []
 persib_id = None
 for tm in teams:
-    print(f"  - {tm.get('strTeam')} id={tm.get('idTeam')}")
     if "Persib" in (tm.get("strTeam") or ""):
         persib_id = tm.get("idTeam")
+        print(f"Persib id={persib_id}")
         break
 if not persib_id:
     print("ERROR: Persib gak ketemu")
     sys.exit(1)
 
-print(f"=== 4. NEXT MATCH persib_id={persib_id} ===")
 n = get(f"{BASE}/eventsnext.php?id={persib_id}")
 events = n.get("events", []) or []
 print(f"eventsnext dapet {len(events)} match")
@@ -97,4 +112,4 @@ output = {
 }
 with open("persib.json", "w") as f:
     json.dump(output, f, indent=2)
-print(f"FINAL SPORTSDB OK - table {len(table)} tim, next {next_match['home']} vs {next_match['away']}")
+print(f"FINAL HYBRID OK - table {len(table)} tim, next {next_match['home']} vs {next_match['away']}")
