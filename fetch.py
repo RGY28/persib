@@ -1,10 +1,8 @@
 import requests, json, sys
 from datetime import datetime
 
-# TheSportsDB - GRATIS, tanpa daftar, key publik = 3
-# Kita AUTO-CARI league ID + team ID, bukan nebak
-
-BASE = "https://www.thesportsdb.com/api/v1/json/3"
+# TheSportsDB - key baru 123, key lama 3 udah dimatiin SportsDB
+BASE = "https://www.thesportsdb.com/api/v1/json/123"
 
 def get(url):
     r = requests.get(url, timeout=30)
@@ -18,14 +16,12 @@ def get(url):
         return {}
 
 print("=== 1. CARI LEAGUE ID INDONESIA ===")
-# Cari semua liga di Indonesia
 leagues_data = get(f"{BASE}/search_all_leagues.php?c=Indonesia&s=Soccer")
 leagues = leagues_data.get("countrys", []) or leagues_data.get("countries", []) or []
 print(f"Dapet {len(leagues)} liga di Indonesia")
 for l in leagues:
     print(f"  - {l.get('strLeague')} | id={l.get('idLeague')} | season={l.get('strCurrentSeason')}")
 
-# Cari yang Super League / Liga 1
 league_id = None
 league_name = ""
 for l in leagues:
@@ -37,11 +33,6 @@ for l in leagues:
         break
 
 if not league_id:
-    # Kalau search_all_leagues gagal, coba search biasa
-    print("search_all_leagues kosong, coba searchleagues.php")
-    s = get(f"{BASE}/searchleagues.php?s=Super%20League")
-    # Format beda, print aja, biar keliatan di log
-    print(f"searchleagues result: {str(s)[:500]}")
     print("ERROR: League ID gak ketemu, STOP")
     sys.exit(1)
 
@@ -65,8 +56,7 @@ for season in ["2026-2027", "2025-2026"]:
         break
 
 if len(table) < 10:
-    print(f"ERROR: Table cuma dapet {len(table)} tim, kurang. STOP, gak bikin palsu.")
-    print("Kemungkinan SportsDB belum update season 2026-2027, atau league_id salah. Liat log league di atas.")
+    print(f"ERROR: Table cuma dapet {len(table)} tim, STOP")
     sys.exit(1)
 
 print("=== 3. CARI PERSIB ID ===")
@@ -80,7 +70,7 @@ for tm in teams:
         break
 
 if not persib_id:
-    print("ERROR: Persib gak ketemu di SportsDB, STOP")
+    print("ERROR: Persib gak ketemu, STOP")
     sys.exit(1)
 
 print(f"=== 4. NEXT MATCH persib_id={persib_id} ===")
@@ -90,7 +80,7 @@ print(f"eventsnext dapet {len(events)} match")
 next_match = None
 if events:
     e = events[0]
-    print(f"  {e.get('strHomeTeam')} vs {e.get('strAwayTeam')} | {e.get('dateEvent')} {e.get('strTime')} | {e.get('strLeague')} | {e.get('strVenue')}")
+    print(f"  {e.get('strHomeTeam')} vs {e.get('strAwayTeam')} | {e.get('dateEvent')} {e.get('strTime')}")
     next_match = {
         "home": e.get("strHomeTeam", ""),
         "away": e.get("strAwayTeam", ""),
