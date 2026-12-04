@@ -1,5 +1,5 @@
 {
-  "updated": "CONTOH - ganti dengan data asli",
+  "updated": "2026-12-04T17:11:50.512253Z",
   "next": {
     "home": "Persib Bandung",
     "away": "Lawan (contoh)",
@@ -7,11 +7,5 @@
     "venue": "GBLA",
     "kickoff": "2026-12-12T19:00:00+07:00"
   },
-  "table": [
-    {"pos": 1, "team": "Persija Jakarta", "played": 9, "points": 21},
-    {"pos": 2, "team": "Dewa United", "played": 9, "points": 20},
-    {"pos": 3, "team": "Bali United", "played": 9, "points": 19},
-    {"pos": 4, "team": "Madura United", "played": 9, "points": 19},
-    {"pos": 5, "team": "Persib Bandung", "played": 9, "points": 16}
-  ]
+  "table": []
 }
