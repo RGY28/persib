@@ -1,82 +1,107 @@
-import requests, json, sys, re
-from datetime import datetime
+import requests
+import json
+import sys
+import re
+from datetime import datetime, timezone
 
-BASE = "https://www.thesportsdb.com/api/v1/json/123"
+BASE = "https://thesportsdb.com"
 
 def get(url):
     r = requests.get(url, timeout=30)
     print(f"GET {url} -> {r.status_code}")
     try:
         return r.json()
-    except:
+    except Exception:
         print(f"  bukan JSON: {r.text[:200]}")
         return {}
 
 print("=== 1. KLASMEN DARI WIKIPEDIA (FULL 18 TIM, DINAMIS) ===")
-# Wikipedia 2026-27 Super League, tabelnya update tiap match, bukan statis
-# Kita ambil wikitext-nya, bukan copy-paste manual
 table = []
 try:
     wiki = requests.get(
-        "https://en.wikipedia.org/w/api.php",
-        params={"action": "parse", "page": "2026–27 Super League (Indonesia)", "prop": "wikitext", "format": "json"},
-        headers={"User-Agent": "persib-bot/1.0"}, timeout=30
+        "https://wikipedia.org",
+        params={
+            "action": "parse",
+            "page": "2026–27 Super League (Indonesia)",
+            "prop": "wikitext",
+            "format": "json"
+        },
+        headers={"User-Agent": "persib-bot/1.0"},
+        timeout=30
     ).json()
+    
     text = wiki["parse"]["wikitext"]["*"]
     print(f"Wikipedia wikitext panjang: {len(text)}")
 
-    # Cari template klasemen: cari baris yang ada nama tim + angka Pld + Pts
-    # Format di Wikipedia: |1 | [[Persija Jakarta]] ||11 ||8 ||1 ||2 ||25 ||10 ||+15 ||'''25'''
-    # Kita pakai cara robust: cari semua blok tim
-    # Pola: |pos | [[Nama Tim]] ||played ||W ||D ||L ||GF ||GA ||GD ||'''points'''
-    pattern = re.compile(r"\|\s*\d+\s*\|\s*\[\[([^\]]+)\]\]\s*\|\|(\d+)\s*\|\|\d+\s*\|\|\d+\s*\|\|\d+\s*\|\|\d+\s*\|\|\d+\s*\|\|[^\|]*\|\|'''(\d+)'''", re.M)
-    matches = pattern.findall(text)
-    print(f"Regex Wikipedia dapet {len(matches)} tim")
-    for name, played, pts in matches:
-        # Bersihin nama: "Persija Jakarta" tetap, "Persib Bandung" tetap
-        clean = name.split("|")[-1].strip()
-        print(f"  {clean} P={played} Pts={pts}")
-        table.append({"team": clean, "played": int(played), "points": int(pts)})
+    # 1. Ambil daftar kode tim dari template Sports table (team1=PSJ, team2=PTR, dst.)
+    team_codes = re.findall(r"\|\s*team(\d+)\s*=\s*([A-Z0-9]+)", text)
 
-    # Kalau regex di atas gagal karena format beda, coba cara kedua: cari HTML table
-    if len(table) < 10:
-        print("Regex 1 gagal, coba parse HTML Wikipedia")
-        html = requests.get("https://en.wikipedia.org/wiki/2026%E2%80%9327_Super_League_(Indonesia)", headers={"User-Agent": "persib-bot/1.0"}, timeout=30).text
-        # Cari <tr> yang ada Persija, Persita, dll
-        rows = re.findall(r"<tr.*?</tr>", html, re.S)
-        print(f"HTML rows total: {len(rows)}")
-        for row in rows:
-            # Ambil teks bersih
-            txt = re.sub(r"<[^>]+>", " ", row)
-            txt = re.sub(r"\s+", " ", txt).strip()
-            # Contoh txt: "1 Persija Jakarta 11 8 1 2 25 10 +15 25"
-            m = re.match(r"(\d+)\s+([A-Za-z ]+?)\s+(\d+)\s+\d+\s+\d+\s+\d+\s+\d+\s+\d+\s+[+-]?\d+\s+(\d+)", txt)
-            if m:
-                pos, name, played, pts = m.groups()
-                print(f"  HTML: {name.strip()} P={played} Pts={pts}")
-                table.append({"team": name.strip(), "played": int(played), "points": int(pts)})
-        # Hapus duplikat, ambil yang pertama per tim
-        seen = {}
-        for t in table:
-            if t["team"] not in seen:
-                seen[t["team"]] = t
-        table = list(seen.values())
+    # Helper untuk mengambil nilai angka dari parameter template
+    def get_val(param, default=0):
+        m = re.search(rf"\|\s*{param}\s*=\s*(-?\d+)", text)
+        return int(m.group(1)) if m else default
 
-    # Urutkan + kasih pos
-    table = sorted(table, key=lambda x: x["points"], reverse=True)
+    for _, code in team_codes:
+        # Ambil baris nama tim (contoh: |name_SIB=[[Persib Bandung|Persib]])
+        name_match = re.search(rf"\|\s*name_{code}\s*=\s*([^\n\|]+(?:\|[^\n\]]+)?)", text)
+        if not name_match:
+            continue
+        
+        raw_name = name_match.group(1)
+        # Jika formatnya [[Nama Lengkap|Nama Pendek]], ambil Nama Pendek setelah tanda '|'
+        if "|" in raw_name:
+            raw_name = raw_name.split("|")[-1]
+        clean_name = re.sub(r"[\[\]\{\}]", "", raw_name).strip()
+
+        w = get_val(f"win_{code}")
+        d = get_val(f"draw_{code}")
+        l = get_val(f"loss_{code}")
+        gf = get_val(f"gf_{code}")
+        ga = get_val(f"ga_{code}")
+        adj = get_val(f"adjust_points_{code}")  # Pengurangan poin sanksi jika ada
+
+        played = w + d + l
+        gd = gf - ga
+        pts = (w * 3) + d + adj
+
+        table.append({
+            "team": clean_name,
+            "played": played,
+            "win": w,
+            "draw": d,
+            "loss": l,
+            "gf": gf,
+            "ga": ga,
+            "gd": gd,
+            "points": pts
+        })
+
+    # Urutkan klasemen berdasarkan Poin -> Selisih Gol (GD) -> Gol Memasukkan (GF)
+    table = sorted(table, key=lambda x: (x["points"], x["gd"], x["gf"]), reverse=True)
     for i, row in enumerate(table):
         row["pos"] = i + 1
-    print(f"TABLE WIKIPEDIA FINAL: {len(table)} tim, top3: {table[:3]}")
+
+    print(f"TABLE WIKIPEDIA FINAL: {len(table)} tim")
+    for t in table:
+        print(f"  {t['pos']}. {t['team']} | P={t['played']} | GD={t['gd']} | Pts={t['points']}")
 
 except Exception as e:
     print(f"Gagal Wikipedia: {e}")
-    import traceback; traceback.print_exc()
+    import traceback
+    traceback.print_exc()
 
-if len(table) < 10:
+if len(table) < 18:
     print(f"ERROR: Wikipedia cuma dapet {len(table)} tim, STOP, gak bikin palsu")
     sys.exit(1)
 
-print("=== 2. NEXT MATCH DARI SPORTSDB (CUMA 1 MATCH, GAK KENA LIMIT 5) ===")
+# Filter klasemen: hanya ambil 2 teratas, posisi Persib, dan 2 terbawah
+total_teams = len(table)
+summary_table = [
+    row for i, row in enumerate(table)
+    if i < 2 or i >= total_teams - 2 or "Persib" in row["team"]
+]
+
+print("\n=== 2. NEXT MATCH DARI SPORTSDB ===")
 p = get(f"{BASE}/searchteams.php?t=Persib")
 teams = p.get("teams", []) or []
 persib_id = None
@@ -85,6 +110,7 @@ for tm in teams:
         persib_id = tm.get("idTeam")
         print(f"Persib id={persib_id}")
         break
+
 if not persib_id:
     print("ERROR: Persib gak ketemu")
     sys.exit(1)
@@ -95,21 +121,26 @@ print(f"eventsnext dapet {len(events)} match")
 if not events:
     print("ERROR: eventsnext kosong")
     sys.exit(1)
+
 e = events[0]
 print(f"  {e.get('strHomeTeam')} vs {e.get('strAwayTeam')} | {e.get('dateEvent')} {e.get('strTime')}")
+
 next_match = {
     "home": e.get("strHomeTeam", ""),
     "away": e.get("strAwayTeam", ""),
     "competition": e.get("strLeague", "BRI Super League"),
     "venue": e.get("strVenue") or "GBLA",
-    "kickoff": f"{e.get('dateEvent','')}T{e.get('strTime','19:00:00')}+07:00"
+    "kickoff": f"{e.get('dateEvent', '')}T{e.get('strTime', '19:00:00')}+07:00"
 }
 
 output = {
-    "updated": datetime.utcnow().isoformat() + "Z",
+    "updated": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
     "next": next_match,
-    "table": table
+    "table": summary_table,      # Klasemen ringkas (2 atas, Persib, 2 bawah)
+    "full_table": table          # Opsional: simpan full 18 tim jika sewaktu-waktu butuh
 }
-with open("persib.json", "w") as f:
-    json.dump(output, f, indent=2)
-print(f"FINAL HYBRID OK - table {len(table)} tim, next {next_match['home']} vs {next_match['away']}")
+
+with open("persib.json", "w", encoding="utf-8") as f:
+    json.dump(output, f, indent=2, ensure_ascii=False)
+
+print(f"\nFINAL HYBRID OK - ringkas {len(summary_table)} tim (full {len(table)} tim), next {next_match['home']} vs {next_match['away']}")
