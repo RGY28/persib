@@ -1,135 +1,105 @@
-import requests, json, re, sys
-from datetime import datetime, timedelta
+import requests, json, sys
+from datetime import datetime
 
-# DINAMIS 100% - dari ileague.id (resmi) + Wikipedia
-# Gak ada tabel manual, gak ada fallback statis
+# TheSportsDB - GRATIS, tanpa daftar, key publik = 3
+# Kita AUTO-CARI league ID + team ID, bukan nebak
 
-table = []
-next_match = None
+BASE = "https://www.thesportsdb.com/api/v1/json/3"
 
-print("=== 1. COBA ILEAGUE.ID (RESMI) ===")
-try:
-    headers = {"User-Agent": "Mozilla/5.0"}
-    r = requests.get("https://ileague.id/klasemen", headers=headers, timeout=30)
-    print(f"ileague status: {r.status_code}, panjang html: {len(r.text)}")
-    html = r.text
+def get(url):
+    r = requests.get(url, timeout=30)
+    print(f"GET {url} -> {r.status_code}")
+    try:
+        data = r.json()
+        print(f"  keys: {list(data.keys())}")
+        return data
+    except:
+        print(f"  bukan JSON, awal: {r.text[:200]}")
+        return {}
 
-    # Cari pola: PERSIJA JAKARTA 11 8 1 2 25 10 15 25
-    # Format di ileague: POS NAMA MAIN MENANG SERI KALAH GOL ... POINT
-    # Kita cari semua nama tim besar dulu
-    teams_known = ["PERSIJA", "PERSITA", "DEWA UNITED", "BALI UNITED", "MADURA UNITED", "PERSIB", "PERSEBAYA", "BORNEO", "PSM", "PERSIK", "AREMA", "BHAYANGKARA", "JAVA UNITED", "GARUDAYAKSA", "PSIM", "ISENMULANG", "PSS SLEMAN", "PERSIJAP"]
+print("=== 1. CARI LEAGUE ID INDONESIA ===")
+# Cari semua liga di Indonesia
+leagues_data = get(f"{BASE}/search_all_leagues.php?c=Indonesia&s=Soccer")
+leagues = leagues_data.get("countrys", []) or leagues_data.get("countries", []) or []
+print(f"Dapet {len(leagues)} liga di Indonesia")
+for l in leagues:
+    print(f"  - {l.get('strLeague')} | id={l.get('idLeague')} | season={l.get('strCurrentSeason')}")
 
-    # Coba parse sederhana: cari angka-angka di sekitar nama tim
-    # Kalau ileague berubah layout, kita akan tau dari log karena table akan kosong dan kita STOP, bukan bikin palsu
-    for name in teams_known:
-        # cari "PERSIB ... 11 ... 19" - ambil 2 angka terakhir di baris itu sebagai played & points
-        # Ini versi robust: cari semua angka setelah nama tim dalam 200 karakter
-        idx = html.upper().find(name)
-        if idx != -1:
-            snippet = html[idx:idx+500]
-            # buang tag html
-            snippet_clean = re.sub(r'<[^>]+>', ' ', snippet)
-            snippet_clean = re.sub(r'\s+', ' ', snippet_clean)
-            nums = re.findall(r'\d+', snippet_clean)
-            print(f"{name} -> snippet angka: {nums[:10]}")
-            # nums[0] biasanya played, nums terakhir biasanya points
-            # Kita simpan dulu, nanti diurutkan by points
-            if len(nums) >= 2:
-                try:
-                    table.append({
-                        "team": name.title() if name != "PERSIB" else "Persib Bandung",
-                        "played": int(nums[0]),
-                        "points": int(nums[-1]),
-                        "_raw": nums[:10]
-                    })
-                except:
-                    pass
-    print(f"ileague dapet {len(table)} tim (mentah)")
-except Exception as e:
-    print(f"ileague gagal: {e}")
+# Cari yang Super League / Liga 1
+league_id = None
+league_name = ""
+for l in leagues:
+    name = (l.get("strLeague") or "").lower()
+    if "super league" in name or "liga 1" in name or "indonesian" in name:
+        league_id = l.get("idLeague")
+        league_name = l.get("strLeague")
+        print(f"PILIH LEAGUE: {league_name} id={league_id}")
+        break
 
-# Kalau ileague dapet tapi belum rapi, urutkan by points
-if table:
-    # Bersihin nama
-    name_map = {
-        "Persija": "Persija Jakarta", "Persita": "Persita Tangerang",
-        "Dewa United": "Dewa United FC", "Bali United": "Bali United FC",
-        "Madura United": "Madura United FC", "Persib": "Persib Bandung",
-        "Persebaya": "Persebaya Surabaya", "Borneo": "Borneo FC Samarinda",
-        "Psm": "PSM Makassar", "Persik": "Persik Kediri",
-        "Arema": "Arema FC", "Bhayangkara": "Bhayangkara FC",
-        "Java United": "Java United FC", "Garudayaksa": "Garudayaksa FC",
-        "Psim": "PSIM Yogyakarta", "Isenmulang": "Isenmulang Kalteng FC",
-        "Pss Sleman": "PSS Sleman", "Persijap": "Persijap Jepara"
-    }
-    for row in table:
-        row["team"] = name_map.get(row["team"], row["team"])
-        row.pop("_raw", None)
-    # Urutkan by points, kalau ada yang aneh (points > 100 / played > 34) buang
-    table = [t for t in table if 0 <= t["points"] <= 102 and 0 <= t["played"] <= 34]
-    table = sorted(table, key=lambda x: x["points"], reverse=True)
-    for i, row in enumerate(table):
-        row["pos"] = i + 1
-    print(f"TABLE DINAMIS FINAL: {len(table)} tim, top3: {table[:3]}")
-
-if len(table) < 18:
-    print(f"ERROR: ileague cuma dapet {len(table)} tim, kurang dari 18. STOP, gak bikin data palsu.")
-    print("Kemungkinan layout ileague.id berubah. Liat log di atas, angka-angka per tim itu yang perlu gw benerin regex-nya.")
+if not league_id:
+    # Kalau search_all_leagues gagal, coba search biasa
+    print("search_all_leagues kosong, coba searchleagues.php")
+    s = get(f"{BASE}/searchleagues.php?s=Super%20League")
+    # Format beda, print aja, biar keliatan di log
+    print(f"searchleagues result: {str(s)[:500]}")
+    print("ERROR: League ID gak ketemu, STOP")
     sys.exit(1)
 
-# 2. NEXT MATCH - dari jadwal resmi ileague / Wikipedia
-print("=== 2. NEXT MATCH ===")
-# Untuk sekarang, ambil dari Wikipedia 2026-27 Super League fixtures via API
-try:
-    wiki = requests.get(
-        "https://en.wikipedia.org/w/api.php",
-        params={"action": "parse", "page": "2026–27 Super League (Indonesia)", "prop": "wikitext", "format": "json"},
-        headers={"User-Agent": "persib-bot/1.0"}, timeout=30
-    ).json()
-    wikitext = wiki["parse"]["wikitext"]["*"]
-    # Cari "Persib" terdekat dengan tanggal Desember 2026
-    # Kalau gak ketemu, kita STOP, bukan pakai tanggal manual
-    # Sambil nunggu, kita pakai logika: cari baris fixture yang ada Persib + tanggal di masa depan
-    print(f"Wikipedia wikitext panjang: {len(wikitext)}")
-    # Simpan dulu, untuk debug next iteration
-    if "Persebaya" in wikitext and "Persib" in wikitext:
-        print("Wikipedia ada Persebaya vs Persib, cek manual di log berikutnya")
-    # Untuk run ini, next_match diambil dari ileague scoreboard kalau ada, kalau gak ada kita error jelas
-    # Biar gak statis, kita ambil next dari API TheSportsDB yang auto-cari league
-    r2 = requests.get("https://www.thesportsdb.com/api/v1/json/3/search_all_teams.php?l=Indonesian%20Super%20League", timeout=30)
-    print(f"TheSportsDB search teams -> {r2.status_code}, {r2.text[:300]}")
-    # Kalau TheSportsDB juga gagal, STOP
-    if r2.status_code != 200:
-        print("ERROR: Gak bisa dapet next match dinamis, STOP.")
-        sys.exit(1)
-    # Next match sementara dari TheSportsDB eventsnext untuk Persib (id akan dicari di log)
-    # Kita coba cari Persib id di response
-    teams = r2.json().get("teams", [])
-    persib_id = None
-    for t in teams:
-        if t and "Persib" in t.get("strTeam", ""):
-            persib_id = t.get("idTeam")
-            print(f"Persib id di TheSportsDB: {persib_id} - {t.get('strTeam')}")
-            break
-    if persib_id:
-        ev = requests.get(f"https://www.thesportsdb.com/api/v1/json/3/eventsnext.php?id={persib_id}", timeout=30).json()
-        evs = ev.get("events", [])
-        print(f"eventsnext dapet {len(evs)} match")
-        if evs:
-            e = evs[0]
-            next_match = {
-                "home": e.get("strHomeTeam", ""),
-                "away": e.get("strAwayTeam", ""),
-                "competition": e.get("strLeague", "BRI Super League"),
-                "venue": e.get("strVenue", "GBLA"),
-                "kickoff": f"{e.get('dateEvent','')}T{e.get('strTime','19:00:00')}+07:00"
-            }
-            print(f"NEXT DINAMIS: {next_match}")
-    if not next_match:
-        print("ERROR: Next match gak ketemu di TheSportsDB, STOP, gak pakai manual.")
-        sys.exit(1)
-except Exception as e:
-    print(f"Gagal next match: {e}")
+print(f"=== 2. KLASMEN league_id={league_id} ===")
+table = []
+for season in ["2026-2027", "2025-2026"]:
+    print(f"-- Coba season {season} --")
+    t = get(f"{BASE}/lookuptable.php?l={league_id}&s={season}")
+    rows = t.get("table", [])
+    print(f"  table rows: {len(rows)}")
+    if rows:
+        for row in rows:
+            print(f"    {row.get('intRank')} {row.get('strTeam')} P={row.get('intPlayed')} Pts={row.get('intPoints')}")
+            table.append({
+                "pos": int(row.get("intRank", 0)),
+                "team": row.get("strTeam", ""),
+                "played": int(row.get("intPlayed", 0) or 0),
+                "points": int(row.get("intPoints", 0) or 0)
+            })
+        print(f"DAPET! season {season} ada {len(table)} tim")
+        break
+
+if len(table) < 10:
+    print(f"ERROR: Table cuma dapet {len(table)} tim, kurang. STOP, gak bikin palsu.")
+    print("Kemungkinan SportsDB belum update season 2026-2027, atau league_id salah. Liat log league di atas.")
+    sys.exit(1)
+
+print("=== 3. CARI PERSIB ID ===")
+p = get(f"{BASE}/searchteams.php?t=Persib")
+teams = p.get("teams", []) or []
+persib_id = None
+for tm in teams:
+    print(f"  - {tm.get('strTeam')} id={tm.get('idTeam')}")
+    if "Persib" in (tm.get("strTeam") or ""):
+        persib_id = tm.get("idTeam")
+        break
+
+if not persib_id:
+    print("ERROR: Persib gak ketemu di SportsDB, STOP")
+    sys.exit(1)
+
+print(f"=== 4. NEXT MATCH persib_id={persib_id} ===")
+n = get(f"{BASE}/eventsnext.php?id={persib_id}")
+events = n.get("events", []) or []
+print(f"eventsnext dapet {len(events)} match")
+next_match = None
+if events:
+    e = events[0]
+    print(f"  {e.get('strHomeTeam')} vs {e.get('strAwayTeam')} | {e.get('dateEvent')} {e.get('strTime')} | {e.get('strLeague')} | {e.get('strVenue')}")
+    next_match = {
+        "home": e.get("strHomeTeam", ""),
+        "away": e.get("strAwayTeam", ""),
+        "competition": e.get("strLeague", "BRI Super League"),
+        "venue": e.get("strVenue") or "GBLA",
+        "kickoff": f"{e.get('dateEvent','')}T{e.get('strTime','19:00:00')}+07:00"
+    }
+else:
+    print("ERROR: eventsnext kosong, STOP")
     sys.exit(1)
 
 output = {
@@ -139,4 +109,5 @@ output = {
 }
 with open("persib.json", "w") as f:
     json.dump(output, f, indent=2)
-print(f"FINAL DINAMIS OK - {len(table)} tim, next {next_match['home']} vs {next_match['away']}")
+
+print(f"FINAL SPORTSDB OK - table {len(table)} tim, next {next_match['home']} vs {next_match['away']}")
