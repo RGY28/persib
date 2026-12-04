@@ -1,11 +1,120 @@
 {
-  "updated": "2026-12-04T17:14:54.281392Z",
+  "updated": "2026-12-04T17:19:25.993594Z",
   "next": {
-    "home": "Persib Bandung",
-    "away": "Lawan (contoh)",
-    "competition": "BRI Liga 1",
-    "venue": "GBLA",
-    "kickoff": "2026-12-12T19:00:00+07:00"
+    "home": "Persebaya Surabaya",
+    "away": "Persib Bandung",
+    "competition": "BRI Super League",
+    "venue": "Gelora Bung Tomo",
+    "kickoff": "2026-12-06T15:30:00+07:00"
   },
-  "table": []
+  "table": [
+    {
+      "pos": 1,
+      "team": "Persija Jakarta",
+      "played": 11,
+      "points": 25
+    },
+    {
+      "pos": 2,
+      "team": "Persita Tangerang",
+      "played": 11,
+      "points": 24
+    },
+    {
+      "pos": 3,
+      "team": "Bali United",
+      "played": 12,
+      "points": 23
+    },
+    {
+      "pos": 4,
+      "team": "Dewa United FC",
+      "played": 11,
+      "points": 23
+    },
+    {
+      "pos": 5,
+      "team": "Madura United FC",
+      "played": 11,
+      "points": 20
+    },
+    {
+      "pos": 6,
+      "team": "Persib Bandung",
+      "played": 11,
+      "points": 19
+    },
+    {
+      "pos": 7,
+      "team": "Persebaya Surabaya",
+      "played": 11,
+      "points": 14
+    },
+    {
+      "pos": 8,
+      "team": "Borneo FC Samarinda",
+      "played": 11,
+      "points": 14
+    },
+    {
+      "pos": 9,
+      "team": "PSM Makassar",
+      "played": 11,
+      "points": 11
+    },
+    {
+      "pos": 10,
+      "team": "Persik Kediri",
+      "played": 11,
+      "points": 11
+    },
+    {
+      "pos": 11,
+      "team": "Garudayaksa FC",
+      "played": 11,
+      "points": 14
+    },
+    {
+      "pos": 12,
+      "team": "PSS Sleman",
+      "played": 11,
+      "points": 5
+    },
+    {
+      "pos": 13,
+      "team": "PSIM Yogyakarta",
+      "played": 11,
+      "points": 12
+    },
+    {
+      "pos": 14,
+      "team": "Arema FC",
+      "played": 11,
+      "points": 13
+    },
+    {
+      "pos": 15,
+      "team": "Bhayangkara FC",
+      "played": 11,
+      "points": 15
+    },
+    {
+      "pos": 16,
+      "team": "Malut United FC",
+      "played": 11,
+      "points": 10
+    },
+    {
+      "pos": 17,
+      "team": "Isenmulang Kalteng",
+      "played": 11,
+      "points": 8
+    },
+    {
+      "pos": 18,
+      "team": "Persijap Jepara",
+      "played": 11,
+      "points": 2
+    }
+  ]
 }
