@@ -1,5 +1,5 @@
 {
-  "updated": "5 Des 09:20",
+  "updated": "5 Des 09:40",
   "next": {
     "home": "Persebaya Surabaya",
     "away": "Persib Bandung",
@@ -16,90 +16,102 @@
     },
     {
       "pos": 2,
+      "team": "Persita",
+      "played": 11,
+      "points": 24
+    },
+    {
+      "pos": 3,
+      "team": "Dewa United Banten",
+      "played": 12,
+      "points": 24
+    },
+    {
+      "pos": 4,
       "team": "Bali United",
       "played": 12,
       "points": 23
     },
     {
-      "pos": 3,
+      "pos": 5,
       "team": "Madura United",
       "played": 12,
       "points": 21
     },
     {
-      "pos": 4,
+      "pos": 6,
       "team": "Persib",
       "played": 11,
       "points": 19
     },
     {
-      "pos": 5,
+      "pos": 7,
       "team": "Bhayangkara Presisi",
       "played": 12,
       "points": 16
     },
     {
-      "pos": 6,
+      "pos": 8,
       "team": "Java United",
       "played": 11,
       "points": 15
     },
     {
-      "pos": 7,
+      "pos": 9,
       "team": "Arema",
       "played": 11,
       "points": 15
     },
     {
-      "pos": 8,
+      "pos": 10,
       "team": "Persebaya",
       "played": 11,
       "points": 14
     },
     {
-      "pos": 9,
+      "pos": 11,
       "team": "Borneo Samarinda",
       "played": 11,
       "points": 14
     },
     {
-      "pos": 10,
+      "pos": 12,
       "team": "Persik",
       "played": 12,
       "points": 14
     },
     {
-      "pos": 11,
+      "pos": 13,
       "team": "Garudayaksa",
       "played": 11,
       "points": 14
     },
     {
-      "pos": 12,
+      "pos": 14,
       "team": "PSM",
       "played": 12,
       "points": 12
     },
     {
-      "pos": 13,
+      "pos": 15,
       "team": "Isenmulang Kalteng",
       "played": 12,
       "points": 10
     },
     {
-      "pos": 14,
+      "pos": 16,
       "team": "PSIM",
       "played": 11,
       "points": 9
     },
     {
-      "pos": 15,
+      "pos": 17,
       "team": "PSS",
       "played": 11,
       "points": 5
     },
     {
-      "pos": 16,
+      "pos": 18,
       "team": "Persijap",
       "played": 11,
       "points": 2
