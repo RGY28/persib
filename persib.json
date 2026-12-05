@@ -1,5 +1,5 @@
 {
-  "updated": "5 Des 09:40",
+  "updated": "6 Des 01:42",
   "next": {
     "home": "Persebaya Surabaya",
     "away": "Persib Bandung",
@@ -46,31 +46,31 @@
     },
     {
       "pos": 7,
+      "team": "Java United",
+      "played": 12,
+      "points": 18
+    },
+    {
+      "pos": 8,
+      "team": "Arema",
+      "played": 12,
+      "points": 18
+    },
+    {
+      "pos": 9,
+      "team": "Borneo Samarinda",
+      "played": 12,
+      "points": 17
+    },
+    {
+      "pos": 10,
       "team": "Bhayangkara Presisi",
       "played": 12,
       "points": 16
     },
     {
-      "pos": 8,
-      "team": "Java United",
-      "played": 11,
-      "points": 15
-    },
-    {
-      "pos": 9,
-      "team": "Arema",
-      "played": 11,
-      "points": 15
-    },
-    {
-      "pos": 10,
-      "team": "Persebaya",
-      "played": 11,
-      "points": 14
-    },
-    {
       "pos": 11,
-      "team": "Borneo Samarinda",
+      "team": "Persebaya",
       "played": 11,
       "points": 14
     },
@@ -83,7 +83,7 @@
     {
       "pos": 13,
       "team": "Garudayaksa",
-      "played": 11,
+      "played": 12,
       "points": 14
     },
     {
@@ -101,7 +101,7 @@
     {
       "pos": 16,
       "team": "PSIM",
-      "played": 11,
+      "played": 12,
       "points": 9
     },
     {
@@ -113,7 +113,7 @@
     {
       "pos": 18,
       "team": "Persijap",
-      "played": 11,
+      "played": 12,
       "points": 2
     }
   ]
