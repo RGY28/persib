@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T17:19:25.993594Z",
+  "updated": "5 Des 09:20",
   "next": {
     "home": "Persebaya Surabaya",
     "away": "Persib Bandung",
@@ -10,109 +10,97 @@
   "table": [
     {
       "pos": 1,
-      "team": "Persija Jakarta",
-      "played": 11,
-      "points": 25
+      "team": "Persija",
+      "played": 12,
+      "points": 26
     },
     {
       "pos": 2,
-      "team": "Persita Tangerang",
-      "played": 11,
-      "points": 24
-    },
-    {
-      "pos": 3,
       "team": "Bali United",
       "played": 12,
       "points": 23
     },
     {
+      "pos": 3,
+      "team": "Madura United",
+      "played": 12,
+      "points": 21
+    },
+    {
       "pos": 4,
-      "team": "Dewa United FC",
-      "played": 11,
-      "points": 23
-    },
-    {
-      "pos": 5,
-      "team": "Madura United FC",
-      "played": 11,
-      "points": 20
-    },
-    {
-      "pos": 6,
-      "team": "Persib Bandung",
+      "team": "Persib",
       "played": 11,
       "points": 19
     },
     {
-      "pos": 7,
-      "team": "Persebaya Surabaya",
+      "pos": 5,
+      "team": "Bhayangkara Presisi",
+      "played": 12,
+      "points": 16
+    },
+    {
+      "pos": 6,
+      "team": "Java United",
       "played": 11,
-      "points": 14
+      "points": 15
+    },
+    {
+      "pos": 7,
+      "team": "Arema",
+      "played": 11,
+      "points": 15
     },
     {
       "pos": 8,
-      "team": "Borneo FC Samarinda",
+      "team": "Persebaya",
       "played": 11,
       "points": 14
     },
     {
       "pos": 9,
-      "team": "PSM Makassar",
+      "team": "Borneo Samarinda",
       "played": 11,
-      "points": 11
+      "points": 14
     },
     {
       "pos": 10,
-      "team": "Persik Kediri",
-      "played": 11,
-      "points": 11
+      "team": "Persik",
+      "played": 12,
+      "points": 14
     },
     {
       "pos": 11,
-      "team": "Garudayaksa FC",
+      "team": "Garudayaksa",
       "played": 11,
       "points": 14
     },
     {
       "pos": 12,
-      "team": "PSS Sleman",
+      "team": "PSM",
+      "played": 12,
+      "points": 12
+    },
+    {
+      "pos": 13,
+      "team": "Isenmulang Kalteng",
+      "played": 12,
+      "points": 10
+    },
+    {
+      "pos": 14,
+      "team": "PSIM",
+      "played": 11,
+      "points": 9
+    },
+    {
+      "pos": 15,
+      "team": "PSS",
       "played": 11,
       "points": 5
     },
     {
-      "pos": 13,
-      "team": "PSIM Yogyakarta",
-      "played": 11,
-      "points": 12
-    },
-    {
-      "pos": 14,
-      "team": "Arema FC",
-      "played": 11,
-      "points": 13
-    },
-    {
-      "pos": 15,
-      "team": "Bhayangkara FC",
-      "played": 11,
-      "points": 15
-    },
-    {
       "pos": 16,
-      "team": "Malut United FC",
-      "played": 11,
-      "points": 10
-    },
-    {
-      "pos": 17,
-      "team": "Isenmulang Kalteng",
-      "played": 11,
-      "points": 8
-    },
-    {
-      "pos": 18,
-      "team": "Persijap Jepara",
+      "team": "Persijap",
       "played": 11,
       "points": 2
     }
