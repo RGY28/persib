@@ -1,11 +1,11 @@
 {
-  "updated": "6 Des 01:42",
+  "updated": "7 Des 01:25",
   "next": {
-    "home": "Persebaya Surabaya",
+    "home": "Lion City Sailors",
     "away": "Persib Bandung",
-    "competition": "BRI Super League",
-    "venue": "Gelora Bung Tomo",
-    "kickoff": "2026-12-06T15:30:00+07:00"
+    "competition": "ASEAN Club Championship",
+    "venue": "Jalan Besar Stadium",
+    "kickoff": "2026-12-10T19:30:00+07:00"
   },
   "table": [
     {
@@ -17,7 +17,7 @@
     {
       "pos": 2,
       "team": "Persita",
-      "played": 11,
+      "played": 12,
       "points": 24
     },
     {
@@ -34,15 +34,15 @@
     },
     {
       "pos": 5,
-      "team": "Madura United",
+      "team": "Persib",
       "played": 12,
-      "points": 21
+      "points": 22
     },
     {
       "pos": 6,
-      "team": "Persib",
-      "played": 11,
-      "points": 19
+      "team": "Madura United",
+      "played": 12,
+      "points": 21
     },
     {
       "pos": 7,
@@ -71,7 +71,7 @@
     {
       "pos": 11,
       "team": "Persebaya",
-      "played": 11,
+      "played": 12,
       "points": 14
     },
     {
@@ -107,8 +107,8 @@
     {
       "pos": 17,
       "team": "PSS",
-      "played": 11,
-      "points": 5
+      "played": 12,
+      "points": 8
     },
     {
       "pos": 18,
