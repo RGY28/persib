@@ -1,5 +1,5 @@
 {
-  "updated": "7 Des 01:25",
+  "updated": "8 Des 19:38",
   "next": {
     "home": "Lion City Sailors",
     "away": "Persib Bandung",
@@ -70,27 +70,27 @@
     },
     {
       "pos": 11,
+      "team": "PSM",
+      "played": 13,
+      "points": 15
+    },
+    {
+      "pos": 12,
       "team": "Persebaya",
       "played": 12,
       "points": 14
     },
     {
-      "pos": 12,
-      "team": "Persik",
-      "played": 12,
-      "points": 14
-    },
-    {
       "pos": 13,
-      "team": "Garudayaksa",
-      "played": 12,
+      "team": "Persik",
+      "played": 13,
       "points": 14
     },
     {
       "pos": 14,
-      "team": "PSM",
+      "team": "Garudayaksa",
       "played": 12,
-      "points": 12
+      "points": 14
     },
     {
       "pos": 15,
