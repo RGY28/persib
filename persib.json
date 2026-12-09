@@ -1,5 +1,5 @@
 {
-  "updated": "9 Des 07:27",
+  "updated": "9 Des 20:58",
   "next": {
     "home": "Lion City Sailors",
     "away": "Persib Bandung",
@@ -47,13 +47,13 @@
     {
       "pos": 7,
       "team": "Java United",
-      "played": 12,
-      "points": 18
+      "played": 13,
+      "points": 21
     },
     {
       "pos": 8,
       "team": "Arema",
-      "played": 12,
+      "played": 13,
       "points": 18
     },
     {
@@ -101,13 +101,13 @@
     {
       "pos": 16,
       "team": "PSIM",
-      "played": 12,
-      "points": 9
+      "played": 13,
+      "points": 12
     },
     {
       "pos": 17,
       "team": "PSS",
-      "played": 12,
+      "played": 13,
       "points": 8
     },
     {
