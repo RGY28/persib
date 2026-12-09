@@ -1,5 +1,5 @@
 {
-  "updated": "8 Des 19:38",
+  "updated": "9 Des 07:27",
   "next": {
     "home": "Lion City Sailors",
     "away": "Persib Bandung",
@@ -11,7 +11,7 @@
     {
       "pos": 1,
       "team": "Persija",
-      "played": 12,
+      "played": 13,
       "points": 26
     },
     {
@@ -22,27 +22,27 @@
     },
     {
       "pos": 3,
+      "team": "Madura United",
+      "played": 13,
+      "points": 24
+    },
+    {
+      "pos": 4,
       "team": "Dewa United Banten",
       "played": 12,
       "points": 24
     },
     {
-      "pos": 4,
+      "pos": 5,
       "team": "Bali United",
-      "played": 12,
+      "played": 13,
       "points": 23
     },
     {
-      "pos": 5,
+      "pos": 6,
       "team": "Persib",
       "played": 12,
       "points": 22
-    },
-    {
-      "pos": 6,
-      "team": "Madura United",
-      "played": 12,
-      "points": 21
     },
     {
       "pos": 7,
@@ -95,8 +95,8 @@
     {
       "pos": 15,
       "team": "Isenmulang Kalteng",
-      "played": 12,
-      "points": 10
+      "played": 13,
+      "points": 13
     },
     {
       "pos": 16,
