@@ -1,5 +1,5 @@
 {
-  "updated": "11 Des 04:41",
+  "updated": "13 Des 04:21",
   "next": {
     "home": "Persib Bandung",
     "away": "PSS Sleman",
@@ -10,32 +10,32 @@
   "table": [
     {
       "pos": 1,
+      "team": "Persija",
+      "played": 14,
+      "points": 29
+    },
+    {
+      "pos": 2,
       "team": "Persita",
       "played": 13,
       "points": 27
     },
     {
-      "pos": 2,
+      "pos": 3,
       "team": "Dewa United Banten",
       "played": 13,
       "points": 27
     },
     {
-      "pos": 3,
-      "team": "Persija",
-      "played": 13,
-      "points": 26
-    },
-    {
       "pos": 4,
       "team": "Madura United",
-      "played": 13,
+      "played": 14,
       "points": 24
     },
     {
       "pos": 5,
       "team": "Bali United",
-      "played": 13,
+      "played": 14,
       "points": 23
     },
     {
@@ -70,33 +70,33 @@
     },
     {
       "pos": 11,
+      "team": "Isenmulang Kalteng",
+      "played": 14,
+      "points": 16
+    },
+    {
+      "pos": 12,
       "team": "PSM",
       "played": 13,
       "points": 15
     },
     {
-      "pos": 12,
+      "pos": 13,
       "team": "Persebaya",
       "played": 13,
       "points": 14
     },
     {
-      "pos": 13,
+      "pos": 14,
       "team": "Persik",
       "played": 13,
       "points": 14
     },
     {
-      "pos": 14,
+      "pos": 15,
       "team": "Garudayaksa",
       "played": 13,
       "points": 14
-    },
-    {
-      "pos": 15,
-      "team": "Isenmulang Kalteng",
-      "played": 13,
-      "points": 13
     },
     {
       "pos": 16,
