@@ -1,5 +1,5 @@
 {
-  "updated": "14 Des 23:39",
+  "updated": "17 Des 01:33",
   "next": {
     "home": "Persib Bandung",
     "away": "Johor Darul Ta'zim",
@@ -10,15 +10,15 @@
   "table": [
     {
       "pos": 1,
-      "team": "Dewa United Banten",
-      "played": 14,
-      "points": 30
+      "team": "Persija",
+      "played": 15,
+      "points": 32
     },
     {
       "pos": 2,
-      "team": "Persija",
+      "team": "Dewa United Banten",
       "played": 14,
-      "points": 29
+      "points": 30
     },
     {
       "pos": 3,
@@ -35,7 +35,7 @@
     {
       "pos": 5,
       "team": "Madura United",
-      "played": 14,
+      "played": 15,
       "points": 24
     },
     {
