@@ -1,24 +1,24 @@
 {
-  "updated": "17 Des 21:50",
+  "updated": "18 Des 03:11",
   "next": {
-    "home": "Persib Bandung",
-    "away": "Johor Darul Ta'zim",
-    "competition": "ASEAN Club Championship",
-    "venue": "Kandang",
-    "kickoff": "2026-12-17T19:00:00+07:00"
+    "home": "Arema FC",
+    "away": "Persib Bandung",
+    "competition": "BRI Super League",
+    "venue": "Kanjuruhan",
+    "kickoff": "2026-12-20T19:00:00+07:00"
   },
   "table": [
     {
       "pos": 1,
-      "team": "Persija",
+      "team": "Dewa United Banten",
       "played": 15,
-      "points": 32
+      "points": 33
     },
     {
       "pos": 2,
-      "team": "Dewa United Banten",
-      "played": 14,
-      "points": 30
+      "team": "Persija",
+      "played": 15,
+      "points": 32
     },
     {
       "pos": 3,
@@ -89,7 +89,7 @@
     {
       "pos": 14,
       "team": "Isenmulang Kalteng",
-      "played": 14,
+      "played": 15,
       "points": 16
     },
     {
