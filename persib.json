@@ -1,5 +1,5 @@
 {
-  "updated": "18 Des 03:11",
+  "updated": "19 Des 03:14",
   "next": {
     "home": "Arema FC",
     "away": "Persib Bandung",
@@ -23,31 +23,31 @@
     {
       "pos": 3,
       "team": "Persita",
-      "played": 14,
-      "points": 28
+      "played": 15,
+      "points": 31
     },
     {
       "pos": 4,
+      "team": "Bali United",
+      "played": 15,
+      "points": 26
+    },
+    {
+      "pos": 5,
       "team": "Persib",
       "played": 13,
       "points": 25
     },
     {
-      "pos": 5,
+      "pos": 6,
       "team": "Madura United",
       "played": 15,
       "points": 24
     },
     {
-      "pos": 6,
-      "team": "Bali United",
-      "played": 14,
-      "points": 23
-    },
-    {
       "pos": 7,
       "team": "Java United",
-      "played": 14,
+      "played": 15,
       "points": 21
     },
     {
@@ -64,21 +64,21 @@
     },
     {
       "pos": 10,
+      "team": "Persik",
+      "played": 15,
+      "points": 20
+    },
+    {
+      "pos": 11,
       "team": "Arema",
       "played": 14,
       "points": 18
     },
     {
-      "pos": 11,
+      "pos": 12,
       "team": "PSM",
       "played": 15,
       "points": 18
-    },
-    {
-      "pos": 12,
-      "team": "Persik",
-      "played": 14,
-      "points": 17
     },
     {
       "pos": 13,
@@ -95,25 +95,25 @@
     {
       "pos": 15,
       "team": "PSIM",
-      "played": 14,
+      "played": 15,
       "points": 15
     },
     {
       "pos": 16,
       "team": "Persebaya",
-      "played": 14,
+      "played": 15,
       "points": 14
     },
     {
       "pos": 17,
       "team": "PSS",
-      "played": 14,
-      "points": 8
+      "played": 15,
+      "points": 11
     },
     {
       "pos": 18,
       "team": "Persijap",
-      "played": 14,
+      "played": 15,
       "points": 2
     }
   ]
