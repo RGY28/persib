@@ -1,5 +1,5 @@
 {
-  "updated": "19 Des 03:14",
+  "updated": "20 Des 20:57",
   "next": {
     "home": "Arema FC",
     "away": "Persib Bandung",
@@ -28,15 +28,15 @@
     },
     {
       "pos": 4,
-      "team": "Bali United",
-      "played": 15,
-      "points": 26
+      "team": "Persib",
+      "played": 14,
+      "points": 28
     },
     {
       "pos": 5,
-      "team": "Persib",
-      "played": 13,
-      "points": 25
+      "team": "Bali United",
+      "played": 15,
+      "points": 26
     },
     {
       "pos": 6,
@@ -46,19 +46,19 @@
     },
     {
       "pos": 7,
+      "team": "Bhayangkara Lampung",
+      "played": 15,
+      "points": 23
+    },
+    {
+      "pos": 8,
       "team": "Java United",
       "played": 15,
       "points": 21
     },
     {
-      "pos": 8,
-      "team": "Borneo Samarinda",
-      "played": 13,
-      "points": 20
-    },
-    {
       "pos": 9,
-      "team": "Bhayangkara Presisi",
+      "team": "Borneo Samarinda",
       "played": 14,
       "points": 20
     },
@@ -71,7 +71,7 @@
     {
       "pos": 11,
       "team": "Arema",
-      "played": 14,
+      "played": 15,
       "points": 18
     },
     {
