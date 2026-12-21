@@ -1,5 +1,5 @@
 {
-  "updated": "21 Des 01:08",
+  "updated": "21 Des 18:24",
   "next": {
     "home": "Persib Bandung",
     "away": "Bhayangkara Presisi Lampung FC",
@@ -70,27 +70,27 @@
     },
     {
       "pos": 11,
+      "team": "PSM",
+      "played": 16,
+      "points": 19
+    },
+    {
+      "pos": 12,
       "team": "Arema",
       "played": 15,
       "points": 18
     },
     {
-      "pos": 12,
-      "team": "PSM",
-      "played": 15,
-      "points": 18
-    },
-    {
       "pos": 13,
-      "team": "Garudayaksa",
-      "played": 15,
+      "team": "Isenmulang Kalteng",
+      "played": 16,
       "points": 17
     },
     {
       "pos": 14,
-      "team": "Isenmulang Kalteng",
+      "team": "Garudayaksa",
       "played": 15,
-      "points": 16
+      "points": 17
     },
     {
       "pos": 15,
