@@ -1,5 +1,5 @@
 {
-  "updated": "21 Des 18:24",
+  "updated": "22 Des 17:55",
   "next": {
     "home": "Persib Bandung",
     "away": "Bhayangkara Presisi Lampung FC",
@@ -11,8 +11,8 @@
     {
       "pos": 1,
       "team": "Dewa United Banten",
-      "played": 15,
-      "points": 33
+      "played": 16,
+      "points": 34
     },
     {
       "pos": 2,
@@ -35,8 +35,8 @@
     {
       "pos": 5,
       "team": "Bali United",
-      "played": 15,
-      "points": 26
+      "played": 16,
+      "points": 27
     },
     {
       "pos": 6,
@@ -53,8 +53,8 @@
     {
       "pos": 8,
       "team": "Java United",
-      "played": 15,
-      "points": 21
+      "played": 16,
+      "points": 22
     },
     {
       "pos": 9,
@@ -76,27 +76,27 @@
     },
     {
       "pos": 12,
+      "team": "PSIM",
+      "played": 16,
+      "points": 18
+    },
+    {
+      "pos": 13,
       "team": "Arema",
       "played": 15,
       "points": 18
     },
     {
-      "pos": 13,
+      "pos": 14,
       "team": "Isenmulang Kalteng",
       "played": 16,
       "points": 17
     },
     {
-      "pos": 14,
-      "team": "Garudayaksa",
-      "played": 15,
-      "points": 17
-    },
-    {
       "pos": 15,
-      "team": "PSIM",
-      "played": 15,
-      "points": 15
+      "team": "Garudayaksa",
+      "played": 16,
+      "points": 17
     },
     {
       "pos": 16,
@@ -107,8 +107,8 @@
     {
       "pos": 17,
       "team": "PSS",
-      "played": 15,
-      "points": 11
+      "played": 16,
+      "points": 12
     },
     {
       "pos": 18,
