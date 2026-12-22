@@ -1,5 +1,5 @@
 {
-  "updated": "22 Des 17:55",
+  "updated": "23 Des 01:33",
   "next": {
     "home": "Persib Bandung",
     "away": "Bhayangkara Presisi Lampung FC",
@@ -10,15 +10,15 @@
   "table": [
     {
       "pos": 1,
-      "team": "Dewa United Banten",
+      "team": "Persija",
       "played": 16,
-      "points": 34
+      "points": 35
     },
     {
       "pos": 2,
-      "team": "Persija",
-      "played": 15,
-      "points": 32
+      "team": "Dewa United Banten",
+      "played": 16,
+      "points": 34
     },
     {
       "pos": 3,
@@ -46,26 +46,26 @@
     },
     {
       "pos": 7,
+      "team": "Persik",
+      "played": 16,
+      "points": 23
+    },
+    {
+      "pos": 8,
       "team": "Bhayangkara Lampung",
       "played": 15,
       "points": 23
     },
     {
-      "pos": 8,
+      "pos": 9,
       "team": "Java United",
       "played": 16,
       "points": 22
     },
     {
-      "pos": 9,
+      "pos": 10,
       "team": "Borneo Samarinda",
       "played": 14,
-      "points": 20
-    },
-    {
-      "pos": 10,
-      "team": "Persik",
-      "played": 15,
       "points": 20
     },
     {
@@ -101,7 +101,7 @@
     {
       "pos": 16,
       "team": "Persebaya",
-      "played": 15,
+      "played": 16,
       "points": 14
     },
     {
@@ -113,7 +113,7 @@
     {
       "pos": 18,
       "team": "Persijap",
-      "played": 15,
+      "played": 16,
       "points": 2
     }
   ]
