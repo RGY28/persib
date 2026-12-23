@@ -1,11 +1,11 @@
 {
-  "updated": "23 Des 01:33",
+  "updated": "23 Des 23:57",
   "next": {
     "home": "Persib Bandung",
-    "away": "Bhayangkara Presisi Lampung FC",
+    "away": "PSIM Yogyakarta",
     "competition": "BRI Super League",
     "venue": "GBLA",
-    "kickoff": "2026-12-23T19:00:00+07:00"
+    "kickoff": "2026-12-27T19:00:00+07:00"
   },
   "table": [
     {
@@ -23,14 +23,14 @@
     {
       "pos": 3,
       "team": "Persita",
-      "played": 15,
-      "points": 31
+      "played": 16,
+      "points": 32
     },
     {
       "pos": 4,
       "team": "Persib",
-      "played": 14,
-      "points": 28
+      "played": 15,
+      "points": 29
     },
     {
       "pos": 5,
@@ -41,19 +41,19 @@
     {
       "pos": 6,
       "team": "Madura United",
-      "played": 15,
-      "points": 24
+      "played": 16,
+      "points": 25
     },
     {
       "pos": 7,
-      "team": "Persik",
+      "team": "Bhayangkara Lampung",
       "played": 16,
-      "points": 23
+      "points": 24
     },
     {
       "pos": 8,
-      "team": "Bhayangkara Lampung",
-      "played": 15,
+      "team": "Persik",
+      "played": 16,
       "points": 23
     },
     {
