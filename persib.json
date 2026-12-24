@@ -1,5 +1,5 @@
 {
-  "updated": "23 Des 23:57",
+  "updated": "24 Des 19:59",
   "next": {
     "home": "Persib Bandung",
     "away": "PSIM Yogyakarta",
@@ -52,21 +52,21 @@
     },
     {
       "pos": 8,
+      "team": "Borneo Samarinda",
+      "played": 15,
+      "points": 23
+    },
+    {
+      "pos": 9,
       "team": "Persik",
       "played": 16,
       "points": 23
     },
     {
-      "pos": 9,
+      "pos": 10,
       "team": "Java United",
       "played": 16,
       "points": 22
-    },
-    {
-      "pos": 10,
-      "team": "Borneo Samarinda",
-      "played": 14,
-      "points": 20
     },
     {
       "pos": 11,
@@ -83,7 +83,7 @@
     {
       "pos": 13,
       "team": "Arema",
-      "played": 15,
+      "played": 16,
       "points": 18
     },
     {
