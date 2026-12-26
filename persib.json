@@ -1,5 +1,5 @@
 {
-  "updated": "26 Des 17:47",
+  "updated": "27 Des 00:10",
   "next": {
     "home": "Persib Bandung",
     "away": "PSIM Yogyakarta",
@@ -17,8 +17,8 @@
     {
       "pos": 2,
       "team": "Persija",
-      "played": 16,
-      "points": 35
+      "played": 17,
+      "points": 36
     },
     {
       "pos": 3,
@@ -71,31 +71,31 @@
     {
       "pos": 11,
       "team": "PSM",
-      "played": 16,
-      "points": 19
+      "played": 17,
+      "points": 22
     },
     {
       "pos": 12,
+      "team": "Isenmulang Kalteng",
+      "played": 17,
+      "points": 20
+    },
+    {
+      "pos": 13,
       "team": "PSIM",
       "played": 16,
       "points": 18
     },
     {
-      "pos": 13,
+      "pos": 14,
       "team": "Arema",
       "played": 16,
       "points": 18
     },
     {
-      "pos": 14,
-      "team": "Isenmulang Kalteng",
-      "played": 16,
-      "points": 17
-    },
-    {
       "pos": 15,
       "team": "Garudayaksa",
-      "played": 16,
+      "played": 17,
       "points": 17
     },
     {
@@ -107,13 +107,13 @@
     {
       "pos": 17,
       "team": "PSS",
-      "played": 16,
-      "points": 12
+      "played": 17,
+      "points": 13
     },
     {
       "pos": 18,
       "team": "Persijap",
-      "played": 16,
+      "played": 17,
       "points": 2
     }
   ]
