@@ -1,5 +1,5 @@
 {
-  "updated": "24 Des 19:59",
+  "updated": "26 Des 17:47",
   "next": {
     "home": "Persib Bandung",
     "away": "PSIM Yogyakarta",
@@ -10,15 +10,15 @@
   "table": [
     {
       "pos": 1,
-      "team": "Persija",
-      "played": 16,
-      "points": 35
+      "team": "Dewa United Banten",
+      "played": 17,
+      "points": 37
     },
     {
       "pos": 2,
-      "team": "Dewa United Banten",
+      "team": "Persija",
       "played": 16,
-      "points": 34
+      "points": 35
     },
     {
       "pos": 3,
@@ -28,15 +28,15 @@
     },
     {
       "pos": 4,
-      "team": "Persib",
-      "played": 15,
-      "points": 29
+      "team": "Bali United",
+      "played": 17,
+      "points": 30
     },
     {
       "pos": 5,
-      "team": "Bali United",
-      "played": 16,
-      "points": 27
+      "team": "Persib",
+      "played": 15,
+      "points": 29
     },
     {
       "pos": 6,
@@ -65,7 +65,7 @@
     {
       "pos": 10,
       "team": "Java United",
-      "played": 16,
+      "played": 17,
       "points": 22
     },
     {
@@ -101,7 +101,7 @@
     {
       "pos": 16,
       "team": "Persebaya",
-      "played": 16,
+      "played": 17,
       "points": 14
     },
     {
