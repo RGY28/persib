@@ -1,11 +1,11 @@
 {
-  "updated": "27 Des 00:10",
+  "updated": "27 Des 22:10",
   "next": {
     "home": "Persib Bandung",
-    "away": "PSIM Yogyakarta",
+    "away": "Borneo FC Samarinda",
     "competition": "BRI Super League",
-    "venue": "GBLA",
-    "kickoff": "2026-12-27T19:00:00+07:00"
+    "venue": "Kandang",
+    "kickoff": "2027-02-03T19:00:00+07:00"
   },
   "table": [
     {
@@ -35,20 +35,20 @@
     {
       "pos": 5,
       "team": "Persib",
-      "played": 15,
-      "points": 29
+      "played": 16,
+      "points": 30
     },
     {
       "pos": 6,
-      "team": "Madura United",
-      "played": 16,
-      "points": 25
+      "team": "Bhayangkara Lampung",
+      "played": 17,
+      "points": 27
     },
     {
       "pos": 7,
-      "team": "Bhayangkara Lampung",
+      "team": "Madura United",
       "played": 16,
-      "points": 24
+      "points": 25
     },
     {
       "pos": 8,
@@ -59,7 +59,7 @@
     {
       "pos": 9,
       "team": "Persik",
-      "played": 16,
+      "played": 17,
       "points": 23
     },
     {
@@ -83,8 +83,8 @@
     {
       "pos": 13,
       "team": "PSIM",
-      "played": 16,
-      "points": 18
+      "played": 17,
+      "points": 19
     },
     {
       "pos": 14,
