@@ -1,5 +1,5 @@
 {
-  "updated": "28 Des 03:17",
+  "updated": "29 Des 03:29",
   "next": {
     "home": "Persib Bandung",
     "away": "Borneo FC Samarinda",
@@ -23,7 +23,7 @@
     {
       "pos": 3,
       "team": "Persita",
-      "played": 16,
+      "played": 17,
       "points": 32
     },
     {
@@ -46,15 +46,15 @@
     },
     {
       "pos": 7,
-      "team": "Madura United",
+      "team": "Borneo Samarinda",
       "played": 16,
-      "points": 25
+      "points": 26
     },
     {
       "pos": 8,
-      "team": "Borneo Samarinda",
-      "played": 15,
-      "points": 23
+      "team": "Madura United",
+      "played": 17,
+      "points": 25
     },
     {
       "pos": 9,
@@ -64,33 +64,33 @@
     },
     {
       "pos": 10,
-      "team": "Java United",
-      "played": 17,
-      "points": 22
-    },
-    {
-      "pos": 11,
       "team": "PSM",
       "played": 17,
       "points": 22
     },
     {
+      "pos": 11,
+      "team": "Java United",
+      "played": 17,
+      "points": 22
+    },
+    {
       "pos": 12,
+      "team": "Arema",
+      "played": 17,
+      "points": 21
+    },
+    {
+      "pos": 13,
       "team": "Isenmulang Kalteng",
       "played": 17,
       "points": 20
     },
     {
-      "pos": 13,
+      "pos": 14,
       "team": "PSIM",
       "played": 17,
       "points": 19
-    },
-    {
-      "pos": 14,
-      "team": "Arema",
-      "played": 16,
-      "points": 18
     },
     {
       "pos": 15,
